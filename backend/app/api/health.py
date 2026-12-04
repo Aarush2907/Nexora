@@ -1,5 +1,8 @@
 from fastapi import APIRouter
 from app.schemas.health import HealthResponse
+from app.core.config import get_settings
+
+settings = get_settings()
 
 router = APIRouter(tags=["Health"])
 
@@ -7,6 +10,6 @@ router = APIRouter(tags=["Health"])
 def health_check():
     return {
         "status" : "ok",
-        "service" : "Nexora",
-        "version" : "0.1.0",
+        "service" : settings.APP_NAME,
+        "version" : settings.APP_VERSION,
     }
